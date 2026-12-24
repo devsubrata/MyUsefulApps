@@ -1691,36 +1691,46 @@ function findAndReplace(textarea, replaceItem, newLine = false) {
 }
 
 function editColumnByTab(textarea, pattern) {
-    if (!pattern || pattern.split("❗").length !== 3) {
+    const parts = (pattern || "").split("❗");
+    const [startingWrapper, endingWrapper, ...columnNumbers] = parts;
+    const [matchIndex, highlightIndex] = columnNumbers.map((n) => parseInt(n, 10) - 1);
+
+    const isValid = (parts.length === 3 || parts.length === 4) && columnNumbers.every((n) => parseInt(n, 10) >= 1);
+
+    if (!isValid) {
         console.error("Invalid pattern format.");
         return;
     }
 
     saveUndoState(textarea);
 
-    let [startingWrapper, endingWrapper, columnNumberToEdit] = pattern.split("❗");
-    columnNumberToEdit = parseInt(columnNumberToEdit);
+    const wrap = (text) => `${startingWrapper}${text}${endingWrapper}`;
 
-    const inputText = textarea.value;
-    const targetIndex = columnNumberToEdit - 1;
-    const rows = inputText.split("\n");
-
-    // Process each row
-    const modifiedRows = rows.map((row) => {
+    const modifiedRows = textarea.value.split("\n").map((row) => {
         if (!row.trim()) return row;
 
-        // FIX: Detect the delimiter for THIS specific row dynamically
+        // Detect the delimiter for this row
         const tabCount = (row.match(/\t/g) || []).length;
         const pipeCount = (row.match(/\|/g) || []).length;
         const delimiter = pipeCount > tabCount ? "|" : "\t";
 
-        // Split using the row's specific delimiter
         const columns = row.split(delimiter);
 
-        if (columns[targetIndex] !== undefined) {
-            // Trim the specific cell value to ensure wrappers fit snugly
-            const cellValue = columns[targetIndex].trim();
-            columns[targetIndex] = `${startingWrapper}${cellValue}${endingWrapper}`;
+        if (parts.length === 3) {
+            // Wrap the whole cell
+            if (columns[matchIndex] !== undefined) {
+                columns[matchIndex] = wrap(columns[matchIndex].trim());
+            }
+        } else {
+            // Wrap the match column's text wherever it appears in the highlight column
+            const searchText = columns[matchIndex]?.trim();
+
+            if (searchText && columns[highlightIndex] !== undefined) {
+                const escaped = searchText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                const regex = new RegExp(escaped, "gi"); // "g" alone = case sensitive
+
+                columns[highlightIndex] = columns[highlightIndex].replace(regex, wrap);
+            }
         }
 
         return columns.join(delimiter);

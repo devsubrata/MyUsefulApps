@@ -38,7 +38,9 @@ const el = {
     copyHtml: $("btn-html"),
     htmlOut: $("htmlout"),
     btnFnR: $("btn-fnr"),
+    regexFnR: $("btn-regex-fnr"),
     inputFnR: $("input-fnr"),
+    findFnR: $("find-fnr"),
     btnUndo: $("btn-undo"),
 };
 
@@ -103,10 +105,21 @@ function colLetter(i) {
 }
 
 el.btnFnR.onclick = () => findAndReplace(el.src, opts().inputFnR);
-el.btnUndo.onclick = () => undoLastAction(el.src);
+el.btnUndo.onclick = () => {
+    undoLastAction(el.src);
+};
 $("btn-column-format").onclick = () => editColumnByTab(el.src, opts().inputFnR);
 $("pattern").onchange = (e) => (el.inputFnR.value = e.target.value);
 $("btn-join-lines").onclick = () => joinSelectedLines(el.src, el.inputFnR.value || null);
+
+const replacer = attachRegexReplacer({
+    textarea: el.src,
+    findInput: el.findFnR,
+    replaceInput: el.inputFnR,
+    statusSpan: document.getElementById("matchCount"),
+    replaceBtn: el.regexFnR,
+    onBeforeReplace: saveUndoState,
+});
 
 let originalTableBorder = "";
 const originalCellBorders = new Map();
