@@ -41,27 +41,7 @@
 
             <!-- 2. Table data -->
             <section class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 grid gap-3">
-                <h3 class="text-center text-xl text-indigo-600 font-bold" id="matchCount"></h3>
                 <div class="flex items-center justify-between flex-wrap">
-                    <div class="flex gap-1 text-sm">
-                        <input
-                            type="number"
-                            id="rows"
-                            min="1"
-                            placeholder="row"
-                            class="w-[50px] rounded-md border border-slate-300 bg-white focus:outline-none px-2 py-1"
-                        />
-                        <input
-                            type="number"
-                            id="columns"
-                            min="1"
-                            placeholder="column"
-                            class="w-[50px] rounded-md border border-slate-300 bg-white focus:outline-none px-2 py-1"
-                        />
-                        <button type="button" id="btn-sample" class="rounded-md bg-indigo-700 text-white text-sm px-3 py-1.5 hover:bg-indigo-800">
-                            Create Table
-                        </button>
-                    </div>
                     <div class="flex gap-1 text-sm">
                         <button
                             type="button"
@@ -72,24 +52,10 @@
                             >|<
                         </button>
                         <input
-                            id="find-fnr"
-                            min="1"
-                            placeholder="RegExp"
-                            class="w-[150px] rounded-md border border-slate-300 bg-white focus:outline-none px-2 py-0 text-xl"
-                        />
-                        <button
-                            type="button"
-                            id="btn-regex-fnr"
-                            title="Find and Replace by RegEx"
-                            class="rounded-md bg-indigo-700 text-white text-sm px-3 py-1.5 hover:bg-indigo-800"
-                        >
-                            RegEx
-                        </button>
-                        <input
                             id="input-fnr"
                             min="1"
                             placeholder="replace"
-                            class="w-[150px] rounded-md border border-slate-300 bg-white focus:outline-none px-2 py-0 text-xl"
+                            class="w-[200px] rounded-md border border-slate-300 bg-white focus:outline-none px-2 py-0 text-xl"
                         />
                         <button
                             type="button"
@@ -145,13 +111,7 @@
                         >
                             W
                         </button>
-                    </div>
-                    <div class="flex gap-3 text-sm">
-                        <button type="button" id="btn-example" class="text-teal-700 dark:text-teal-400 underline underline-offset-2">
-                            Load example
-                        </button>
-                        <button type="button" id="btn-clear" class="text-teal-700 dark:text-teal-400 underline underline-offset-2">Clear</button>
-                        <div class="group relative inline-block">
+                        <div class="group relative inline-flex">
                             <!-- The Button -->
                             <button class="text-teal-700 dark:text-teal-400">ColorCode</button>
                             <!-- The Full-Size Image Container -->
@@ -162,6 +122,48 @@
                             </div>
                         </div>
                     </div>
+                    <div class="flex gap-3 text-sm">
+                        <input
+                            type="number"
+                            id="rows"
+                            min="1"
+                            placeholder="row"
+                            class="w-[50px] rounded-md border border-slate-300 bg-white focus:outline-none px-2 py-1"
+                        />
+                        <input
+                            type="number"
+                            id="columns"
+                            min="1"
+                            placeholder="column"
+                            class="w-[50px] rounded-md border border-slate-300 bg-white focus:outline-none px-2 py-1"
+                        />
+                        <button type="button" id="btn-sample" class="rounded-md bg-indigo-700 text-white text-sm px-3 py-1.5 hover:bg-indigo-800">
+                            Create Table
+                        </button>
+                        <button type="button" id="btn-example" class="text-teal-700 dark:text-teal-400 underline underline-offset-2">
+                            Load example
+                        </button>
+                        <button type="button" id="btn-clear" class="text-teal-700 dark:text-teal-400 underline underline-offset-2">Clear</button>
+                    </div>
+                </div>
+                <div class="flex items-center flex-wrap gap-2">
+                    <div class="w-2/3 flex items-center flex-wrap gap-1">
+                        <button
+                            type="button"
+                            id="btn-regex-fnr"
+                            title="Find and Replace by RegEx"
+                            class="rounded-md bg-indigo-700 text-white text-sm px-3 py-1.5 hover:bg-indigo-800"
+                        >
+                            RegEx
+                        </button>
+                        <input
+                            id="find-fnr"
+                            min="1"
+                            placeholder="/\b(word|word)\b/i"
+                            class="flex-1 rounded-md border border-slate-300 bg-white focus:outline-none px-2 py-1 text-xl"
+                        />
+                    </div>
+                    <h3 class="text-center text-xl text-indigo-600 font-bold" id="matchCount"></h3>
                 </div>
                 <textarea
                     id="src"
@@ -176,42 +178,35 @@
             <section
                 class="overflow-auto resize rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 grid gap-4 text-sm"
             >
-                <h2 class="font-semibold">Options</h2>
-                <div class="flex gap-8">
-                    <div>
-                        <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
-                            <input type="checkbox" id="o-header" class="size-4 accent-teal-700" />
-                            <span>First line is header</span>
-                        </label>
-                        <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
-                            <input type="checkbox" id="o-wrap" class="size-4 accent-teal-700" />
-                            <span>Wrap text</span>
-                        </label>
-                        <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
-                            <input type="checkbox" id="o-rulers" class="size-4 accent-teal-700" />
-                            <span>Column letters and row numbers</span>
-                        </label>
-                    </div>
-                    <div>
-                        <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
-                            <input type="checkbox" id="o-zebra" class="size-4 accent-teal-700" />
-                            <span>Striped rows</span>
-                        </label>
-                        <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
-                            <input type="checkbox" id="o-first" class="size-4 accent-teal-700" />
-                            <span>Bold first column</span>
-                        </label>
-                    </div>
-                    <div>
-                        <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
-                            <input type="checkbox" id="o-dash" class="size-4 accent-teal-700" />
-                            <span>Dash in empty cells</span>
-                        </label>
-                        <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
-                            <input type="checkbox" id="o-table-border" class="size-4 accent-teal-700" checked />
-                            <span>Show table border</span>
-                        </label>
-                    </div>
+                <div class="flex gap-5">
+                    <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
+                        <input type="checkbox" id="o-header" class="size-4 accent-teal-700" />
+                        <span>First line is header</span>
+                    </label>
+                    <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
+                        <input type="checkbox" id="o-wrap" class="size-4 accent-teal-700" />
+                        <span>Wrap text</span>
+                    </label>
+                    <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
+                        <input type="checkbox" id="o-zebra" class="size-4 accent-teal-700" />
+                        <span>Striped rows</span>
+                    </label>
+                    <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
+                        <input type="checkbox" id="o-first" class="size-4 accent-teal-700" />
+                        <span>Bold first column</span>
+                    </label>
+                    <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
+                        <input type="checkbox" id="o-dash" class="size-4 accent-teal-700" />
+                        <span>Dash in empty cells</span>
+                    </label>
+                    <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
+                        <input type="checkbox" id="o-table-border" class="size-4 accent-teal-700" checked />
+                        <span>Show table border</span>
+                    </label>
+                    <label class="flex items-center gap-1 py-1.5 border-b border-slate-100 dark:border-slate-800">
+                        <input type="checkbox" id="o-rulers" class="size-4 accent-teal-700" />
+                        <span>Column letters and row numbers</span>
+                    </label>
                 </div>
                 <div class="flex items-center justify-between gap-4 py-1.5 border-b border-slate-100 dark:border-slate-800">
                     <div class="flex items-center gap-2">
@@ -323,10 +318,8 @@
                         </button>
                     </div>
                 </div>
-                <div id="stats" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums" aria-live="polite"></div>
 
-                <div id="mount" class="overflow-auto max-h-[75vh]"></div>
-
+                <div id="mount" class="overflow-auto"></div>
                 <div id="status" class="min-h-5 text-xs text-teal-700 dark:text-teal-400" role="status"></div>
                 <textarea
                     id="htmlout"
@@ -335,6 +328,7 @@
                     aria-label="Table HTML"
                     class="w-full h-32 font-mono text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3"
                 ></textarea>
+                <div id="stats" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums" aria-live="polite"></div>
             </section>
         </main>
 
