@@ -1706,7 +1706,7 @@ function editColumnByTab(textarea, pattern) {
 
     const wrap = (text) => `${startingWrapper}${text}${endingWrapper}`;
 
-    const modifiedRows = textarea.value.split("\n").map((row) => {
+    const modifiedRows = textarea.value.split("\n").map((row, index) => {
         if (!row.trim()) return row;
 
         // Detect the delimiter for this row
@@ -1719,7 +1719,8 @@ function editColumnByTab(textarea, pattern) {
         if (parts.length === 3) {
             // Wrap the whole cell
             if (columns[matchIndex] !== undefined) {
-                columns[matchIndex] = wrap(columns[matchIndex].trim());
+                if (index === 0) columns[matchIndex] = columns[matchIndex];
+                else columns[matchIndex] = wrap(columns[matchIndex].trim());
             }
         } else {
             // Wrap the match column's text wherever it appears in the highlight column

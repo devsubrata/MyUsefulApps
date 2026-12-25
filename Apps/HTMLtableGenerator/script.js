@@ -104,7 +104,9 @@ function colLetter(i) {
     return s;
 }
 
-el.btnFnR.onclick = () => findAndReplace(el.src, opts().inputFnR);
+el.btnFnR.onclick = () => {
+    findAndReplace(el.src, opts().inputFnR);
+};
 el.btnUndo.onclick = () => {
     undoLastAction(el.src);
 };
@@ -608,6 +610,18 @@ $("btn-clear").addEventListener("click", () => {
     state.heights = [];
     render();
     el.src.focus();
+});
+
+$("selectRegExp").addEventListener("change", (e) => {
+    const regExp = e.target.value;
+    if (!regExp) return;
+    $("find-fnr").value = regExp;
+    $("find-fnr").focus();
+});
+$("selectBullet").addEventListener("change", (e) => {
+    const bullet = e.target.value;
+    if (!bullet) return;
+    $("input-fnr").value = bullet;
 });
 
 let stored = "";
