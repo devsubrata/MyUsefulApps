@@ -104,15 +104,32 @@ function colLetter(i) {
     return s;
 }
 
+const dispatchText = () => {
+    const inputEvent = new Event("input", { bubbles: true });
+    el.src.dispatchEvent(inputEvent);
+};
+
 el.btnFnR.onclick = () => {
     findAndReplace(el.src, opts().inputFnR);
+    dispatchText();
 };
 el.btnUndo.onclick = () => {
     undoLastAction(el.src);
+    dispatchText();
 };
-$("btn-column-format").onclick = () => editColumnByTab(el.src, opts().inputFnR);
+$("btn-column-format").onclick = () => {
+    editColumnByTab(el.src, opts().inputFnR);
+    dispatchText();
+};
 $("pattern").onchange = (e) => (el.inputFnR.value = e.target.value);
-$("btn-join-lines").onclick = () => joinSelectedLines(el.src, el.inputFnR.value || null);
+$("btn-join-lines").onclick = () => {
+    joinSelectedLines(el.src, el.inputFnR.value || null);
+    dispatchText();
+};
+$("btn-join-col").onclick = () => {
+    convertToTable(el.src);
+    dispatchText();
+};
 
 const replacer = attachRegexReplacer({
     textarea: el.src,

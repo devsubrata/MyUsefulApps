@@ -1690,6 +1690,37 @@ function findAndReplace(textarea, replaceItem, newLine = false) {
     // textarea.focus();
 }
 
+function convertToTable(textarea) {
+    saveUndoState(textarea);
+
+    const columns = textarea.value.split("❗").map((col) =>
+        col
+            .trim()
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean),
+    );
+
+    if (columns.length < 2) return;
+
+    const rowCount = Math.max(...columns.map((col) => col.length));
+
+    // Ensure all columns have equal rows
+    if (columns.some((col) => col.length !== rowCount)) {
+        alert("All columns must have the same number of rows.");
+        return;
+    }
+
+    const rows = [];
+
+    for (let r = 0; r < rowCount; r++) {
+        const cells = columns.map((col) => col[r]);
+        rows.push(cells.join(" | "));
+    }
+
+    textarea.value = rows.join("\n");
+}
+
 function editColumnByTab(textarea, pattern) {
     const parts = (pattern || "").split("❗");
     const [startingWrapper, endingWrapper, ...columnNumbers] = parts;
@@ -1819,6 +1850,7 @@ function formatText(text, colorIndex = 14) {
         "#151201", // 18
         "#512d01", // 19
         "#e8474a", // 20
+        "#c24e16", // 21
     ];
 
     // Regex matches: optional color digits, optional [modifiers] separated by slashes, and *content*
